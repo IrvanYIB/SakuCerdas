@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pencatatan Keuangan Bulanan</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+    h2 { color: #2c3e50; }
+    input, select, button {
+      padding: 8px;
+      margin: 5px 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    .income { color: green; }
+    .expense { color: red; }
+    .total { font-weight: bold; font-size: 1.2em; }
+  </style>
+</head>
+<body>
+  <h2>Pencatatan Keuangan Bulanan</h2>
+
+  <label for="type">Jenis:</label>
+  <select id="type">
+    <option value="income">Pemasukan</option>
+    <option value="expense">Pengeluaran</option>
+  </select>
+
+  <label for="desc">Deskripsi:</label>
+  <input type="text" id="desc" placeholder="Contoh: Gaji, Jajan">
+
+  <label for="amount">Jumlah:</label>
+  <input type="number" id="amount" placeholder="Contoh: 100000" min="0">
+
+  <button onclick="addTransaction()">Tambah</button>
+
+  <h3>Daftar Transaksi:</h3>
+  <ul id="transactions"></ul>
+
+  <p class="total">Total Saldo: Rp <span id="balance">0</span></p>
+
+  <script>
+    let balance = 0;
+    const transactionsList = document.getElementById("transactions");
+    const balanceDisplay = document.getElementById("balance");
+
+    function addTransaction() {
+      const type = document.getElementById("type").value;
+      const desc = document.getElementById("desc").value.trim();
+      const amount = parseInt(document.getElementById("amount").value);
+
+      if (!desc || isNaN(amount) || amount <= 0) {
+        alert("Mohon isi deskripsi dan jumlah yang valid.");
+        return;
+      }
+
+      const li = document.createElement("li");
+      li.className = type === "income" ? "income" : "expense";
+      li.textContent = `${desc} - Rp ${amount.toLocaleString("id-ID")}`;
+
+      transactionsList.appendChild(li);
+
+      balance += type === "income" ? amount : -amount;
+      balanceDisplay.textContent = balance.toLocaleString("id-ID");
+
+      // Reset form
+      document.getElementById("desc").value = "";
+      document.getElementById("amount").value = "";
+    }
+  </script>
+</body>
+</html>
